@@ -1,0 +1,87 @@
+type UpdateTripPayload = 
+ record {
+   city: opt text;
+   country_iso: opt text;
+   end_date: opt text;
+   notes: opt text;
+   start_date: opt text;
+   state_code: opt text;
+   trip_name: opt text;
+ };
+type USStatePublic = 
+ record {
+   abbreviation: text;
+   name: text;
+   notes: text;
+   status: opt StateStatus;
+ };
+type Trip = 
+ record {
+   city: opt text;
+   country_iso: text;
+   created_at: Timestamp;
+   end_date: opt text;
+   id: nat;
+   notes: opt text;
+   start_date: text;
+   state_code: opt text;
+   trip_name: opt text;
+ };
+type Timestamp = int;
+type Stats = 
+ record {
+   by_continent: vec ContinentStat;
+   countries_lived: nat;
+   countries_total: nat;
+   countries_visited: nat;
+   countries_wishlist: nat;
+   days_abroad: nat;
+   milestones: vec text;
+   trips_total: nat;
+ };
+type StateStatus = text;
+type CountryStatus = text;
+type CountryPublic = 
+ record {
+   capital_city: text;
+   capital_lat: float64;
+   capital_lng: float64;
+   continent: text;
+   flag_emoji: text;
+   iso_alpha2: text;
+   iso_alpha3: text;
+   name: text;
+   notes: opt text;
+   status: opt CountryStatus;
+ };
+type ContinentStat = 
+ record {
+   continent: text;
+   lived: nat;
+   total: nat;
+   visited: nat;
+ };
+type AddTripPayload = 
+ record {
+   city: opt text;
+   country_iso: text;
+   end_date: opt text;
+   notes: opt text;
+   start_date: text;
+   state_code: opt text;
+   trip_name: opt text;
+ };
+service : {
+  addTrip: (payload: AddTripPayload) -> (Trip);
+  deleteTrip: (id: nat) -> (bool);
+  getCountries: () -> (vec CountryPublic) query;
+  getStateTrips: (abbr: text) -> (vec Trip) query;
+  getStates: () -> (vec USStatePublic) query;
+  getStats: () -> (Stats) query;
+  getTrips: () -> (vec Trip) query;
+  updateCountryNotes: (iso: text, notes: text) -> (bool);
+  updateCountryStatus: (iso: text, status: opt text) -> (bool);
+  updateStateNotes: (abbr: text, notes: text) -> (bool);
+  updateStateStatus: (abbr: text, status: opt text) -> (bool);
+  updateTrip: (id: nat, payload: UpdateTripPayload) -> (opt Trip);
+}

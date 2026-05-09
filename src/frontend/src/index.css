@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Fraunces", serif;
+    --font-body: "General Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.625rem;
+
+    --background: 0.98 0.01 0;
+    --foreground: 0.2 0.01 0;
+    --card: 0.97 0.01 0;
+    --card-foreground: 0.15 0.01 0;
+    --popover: 0.97 0.01 0;
+    --popover-foreground: 0.15 0.01 0;
+
+    --primary: 0.6 0.14 257;
+    --primary-foreground: 0.98 0.01 0;
+
+    --secondary: 0.92 0.02 0;
+    --secondary-foreground: 0.3 0.01 0;
+    --muted: 0.88 0.01 0;
+    --muted-foreground: 0.55 0.01 0;
+
+    --accent: 0.65 0.19 25;
+    --accent-foreground: 0.98 0.01 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.01 0;
+
+    --border: 0.92 0.01 0;
+    --input: 0.92 0.01 0;
+    --ring: 0.6 0.14 257;
+
+    --chart-1: 0.65 0.19 257;
+    --chart-2: 0.6 0.22 40;
+    --chart-3: 0.65 0.18 128;
+    --chart-4: 0.65 0.15 45;
+    --chart-5: 0.7 0.1 200;
+
+    --sidebar: 0.97 0.01 0;
+    --sidebar-foreground: 0.15 0.01 0;
+    --sidebar-primary: 0.6 0.14 257;
+    --sidebar-primary-foreground: 0.98 0.01 0;
+    --sidebar-accent: 0.88 0.01 0;
+    --sidebar-accent-foreground: 0.3 0.01 0;
+    --sidebar-border: 0.92 0.01 0;
+    --sidebar-ring: 0.6 0.14 257;
+
+    /* Status tokens */
+    --status-visited: 0.6 0.19 257;
+    --status-lived: 0.72 0.22 55;
+    --status-wishlist: 0.65 0.18 152;
+    --status-unvisited: 0.3 0.01 0;
+  }
+
+  .dark {
+    --background: 0.08 0.015 265;
+    --foreground: 0.92 0.008 0;
+    --card: 0.11 0.012 265;
+    --card-foreground: 0.92 0.008 0;
+    --popover: 0.14 0.012 265;
+    --popover-foreground: 0.92 0.008 0;
+
+    --primary: 0.65 0.19 257;
+    --primary-foreground: 0.08 0.015 265;
+
+    --secondary: 0.18 0.012 265;
+    --secondary-foreground: 0.85 0.008 0;
+    --muted: 0.18 0.012 265;
+    --muted-foreground: 0.58 0.01 0;
+
+    --accent: 0.62 0.22 40;
+    --accent-foreground: 0.08 0.015 265;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.92 0.008 0;
+
+    --border: 0.2 0.015 265;
+    --input: 0.2 0.015 265;
+    --ring: 0.65 0.19 257;
+
+    --chart-1: 0.65 0.19 257;
+    --chart-2: 0.62 0.22 40;
+    --chart-3: 0.65 0.18 128;
+    --chart-4: 0.62 0.18 45;
+    --chart-5: 0.7 0.12 200;
+
+    --sidebar: 0.11 0.012 265;
+    --sidebar-foreground: 0.92 0.008 0;
+    --sidebar-primary: 0.65 0.19 257;
+    --sidebar-primary-foreground: 0.08 0.015 265;
+    --sidebar-accent: 0.18 0.012 265;
+    --sidebar-accent-foreground: 0.85 0.008 0;
+    --sidebar-border: 0.2 0.015 265;
+    --sidebar-ring: 0.65 0.19 257;
+
+    /* Status tokens — dark mode */
+    --status-visited: 0.65 0.19 257;
+    --status-lived: 0.72 0.22 55;
+    --status-wishlist: 0.65 0.18 152;
+    --status-unvisited: 0.28 0.015 265;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .surface-card {
+    @apply bg-card border border-border rounded-lg;
+  }
+
+  .surface-elevated {
+    @apply bg-card border border-border rounded-lg shadow-elevated;
+  }
+
+  /* Status badge utilities */
+  .status-visited {
+    color: oklch(var(--status-visited));
+    background-color: oklch(var(--status-visited) / 0.12);
+    border-color: oklch(var(--status-visited) / 0.3);
+  }
+
+  .status-lived {
+    color: oklch(var(--status-lived));
+    background-color: oklch(var(--status-lived) / 0.12);
+    border-color: oklch(var(--status-lived) / 0.3);
+  }
+
+  .status-wishlist {
+    color: oklch(var(--status-wishlist));
+    background-color: oklch(var(--status-wishlist) / 0.12);
+    border-color: oklch(var(--status-wishlist) / 0.3);
+  }
+
+  .status-unvisited {
+    color: oklch(var(--status-unvisited));
+    background-color: oklch(var(--status-unvisited) / 0.15);
+    border-color: oklch(var(--status-unvisited) / 0.2);
+  }
+
+  /* Status dot indicators */
+  .dot-visited {
+    background-color: oklch(var(--status-visited));
+  }
+  .dot-lived {
+    background-color: oklch(var(--status-lived));
+  }
+  .dot-wishlist {
+    background-color: oklch(var(--status-wishlist));
+  }
+
+  /* Progress bar fill */
+  .progress-fill {
+    background: linear-gradient(
+      90deg,
+      oklch(var(--status-visited)),
+      oklch(var(--status-wishlist))
+    );
+  }
+
+  /* Nav active line */
+  .nav-active {
+    @apply text-primary;
+    position: relative;
+  }
+
+  .nav-active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 1px;
+    background-color: oklch(var(--primary));
+  }
+
+  /* Skeleton pulse */
+  .skeleton {
+    @apply bg-muted rounded animate-pulse;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: oklch(var(--muted-foreground) / 0.4);
+  }
+}

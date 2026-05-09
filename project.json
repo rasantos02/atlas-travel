@@ -1,0 +1,23 @@
+{
+  "overview": "Atlas is a premium personal travel tracker that lets you visualize and log your global adventures. Spin a 3D globe, mark countries you've visited, lived in, or want to visit, track trips with dates and notes, browse an interactive US states map with proper geographic shapes, and watch milestone badges unlock as you explore the world.",
+  "features": [
+    "Interactive 3D globe with auto-rotation and country marking",
+    "Proper geographic SVG US states map (all 50 states)",
+    "Trip timeline with add, edit, and delete",
+    "Explore page with combined continent and status filters",
+    "Home dashboard with stats, progress bars, and milestone badges",
+    "Persistent storage — all data saved to the canister",
+    "Dark premium design with Tailwind CSS"
+  ],
+  "category": "productivity",
+  "tags": [
+    "travel",
+    "tracker",
+    "globe",
+    "maps",
+    "journal",
+    "3d",
+    "interactive"
+  ],
+  "last_updated": "2026-04-11T11:35:07.983Z"
+}

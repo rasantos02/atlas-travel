@@ -1,0 +1,84 @@
+// Version: 3.0.0
+type CountryStatus__228636471 = Text;
+type Country__844642942 =
+  {
+    capital_city : Text;
+    capital_lat : Float;
+    capital_lng : Float;
+    continent : Text;
+    flag_emoji : Text;
+    iso_alpha2 : Text;
+    iso_alpha3 : Text;
+    name : Text;
+    var notes : ?Text;
+    var status : ?CountryStatus__228636471
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OldUSState__455889258 =
+  {abbreviation : Text; name : Text; var status : ?Text};
+type StateStatus__44617126 = Text;
+type Timestamp__301639476 = Int;
+type Trip__1026323873 =
+  {
+    city : ?Text;
+    country_iso : Text;
+    created_at : Timestamp__301639476;
+    end_date : ?Text;
+    id : Nat;
+    notes : ?Text;
+    start_date : Text;
+    state_code : ?Text;
+    trip_name : ?Text
+  };
+type USState__195464263 =
+  {
+    abbreviation : Text;
+    name : Text;
+    var notes : Text;
+    var status : ?StateStatus__44617126
+  };
+actor ({
+  in countries : Map__605269027<Text, Country__844642942>;
+  stable var nextTripId : Nat;
+  in var seeded : Bool;
+  in states : Map__605269027<Text, OldUSState__455889258>;
+  in trips : List__415060402<Trip__1026323873>
+}, {
+  stable countries :
+    {
+      var root : Node__46230540<Text, Country__844642942>;
+      var size : Nat__490723111
+    };
+  stable var nextTripId : Nat;
+  stable var seeded : Bool;
+  stable states :
+    {
+      var root : Node__46230540<Text, USState__195464263>;
+      var size : Nat__490723111
+    };
+  stable trips :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Trip__1026323873]];
+      var elementIndex : Nat__490723111
+    }
+}) ;
